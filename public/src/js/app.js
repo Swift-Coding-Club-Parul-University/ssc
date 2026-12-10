@@ -3,11 +3,11 @@
 "use strict";
 
 /* ============================================
-   SUPABASE — insert-only anon client
+   NOTE: no client-side Supabase client — all DB access goes through
+   /api/register (service key stays server-side). The old floating
+   @supabase/supabase-js CDN script was removed as dead code + supply
+   chain surface.
    ============================================ */
-var SUPABASE_URL=window.SUPABASE_URL||"";
-var SUPABASE_ANON_KEY=window.SUPABASE_ANON_KEY||"";
-var supabase=(typeof window!=="undefined"&&window.supabase&&SUPABASE_URL&&SUPABASE_ANON_KEY)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 
 /* Form field name -> registrations column */
 var FIELD_MAP={
