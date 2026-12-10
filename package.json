@@ -1,1 +1,1 @@
-{"name":"ssc-registration","version":"1.0.0","dependencies":{"@supabase/supabase-js":"^2.39.8","dotenv":"^17.4.2","express":"^5.2.1","nodemailer":"^6.9.9"}}
+{"name":"ssc-registration","version":"1.0.0","dependencies":{"@supabase/supabase-js":"^2.39.8","dotenv":"^17.4.2","express":"^5.2.1","nodemailer":"^10.6.6"}}
