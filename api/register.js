@@ -53,7 +53,11 @@ module.exports = async function handler(req, res) {
   }
 
   // 1. IP Rate Limiting
-  const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
+  // Rightmost XFF hop is appended by our own proxy — a client can spoof the
+  // left side of the header but never the right, so rate limiting stays keyed
+  // to the real IP.
+  const xff = req.headers["x-forwarded-for"];
+  const ip = (xff ? String(xff).split(",").pop().trim() : "") || req.socket.remoteAddress || "unknown";
   if (!checkRateLimit(ip)) {
     return res.status(429).json({ error: "Too many requests. Please try again later." });
   }
@@ -63,7 +67,11 @@ module.exports = async function handler(req, res) {
   const email = rowPayload?.email;
   const full_name = rowPayload?.full_name;
 
-  if (!email || !rowPayload) {
+  // Strict single-recipient email check: blocks malformed addresses and
+  // recipient/header injection (commas, newlines, spaces) before the address
+  // ever reaches nodemailer's `to` field.
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  if (!rowPayload || typeof email !== "string" || email.length > 254 || !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: "Missing required registration data." });
   }
 
@@ -76,11 +84,10 @@ module.exports = async function handler(req, res) {
     const cfVerify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
+      body: new URLSearchParams(Object.assign({
         secret: TURNSTILE_SECRET_KEY,
         response: turnstileResponse,
-        remoteip: ip,
-      }),
+      }, /^[\d.:a-fA-F]+$/.test(ip) ? { remoteip: ip } : {})),
     });
     
     const cfResult = await cfVerify.json();
@@ -286,6 +293,11 @@ module.exports = async function handler(req, res) {
     additionalComments: rowPayload.anything_else || "",
   };
 
+  // The row is safely in the database — respond immediately, then run the
+  // side effects. During a high-volume registration burst, Google Sheets and
+  // SMTP latency or failure must never stall or fail a submission.
+  res.status(200).json({ status: "queued", message: "Registration successful." });
+
   try {
     const ctrl = new AbortController();
     const sheetTimer = setTimeout(function () { ctrl.abort(); }, 5000);
@@ -319,13 +331,17 @@ module.exports = async function handler(req, res) {
       .gte("created_at", todayStart.toISOString());
 
     if (typeof sentTodayCount === "number" && sentTodayCount >= DAILY_INSTANT_LIMIT) {
-      return res.status(200).json({ status: "queued", message: "Registration successful. Email queued." });
+      console.log("Daily instant-email limit reached — confirmation email skipped (backfill will cover it).");
+      return;
     }
 
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.gmail.com",
       port: parseInt(process.env.SMTP_PORT || "465"),
       secure: true,
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
@@ -446,10 +462,10 @@ module.exports = async function handler(req, res) {
     });
 
     await supabase.from("registrations").update({ email_sent: true }).eq("id", insertedId);
-
-    return res.status(200).json({ status: "sent", message: "Registration successful. Email sent!" });
+    console.log("Confirmation email sent to", email);
   } catch (err) {
+    // The response was already sent — a failed email only leaves
+    // email_sent=false for the scripts/send-confirmations.js backfill.
     console.error("Instant email error:", err);
-    return res.status(200).json({ status: "queued", message: "Registration successful. Email queued." });
   }
 };
