@@ -367,7 +367,7 @@ module.exports = async function handler(req, res) {
                 Hi <strong style="color:#111114;">${first}</strong>,
               </p>
               <p style="margin:0 0 14px 0; font-size:15px; line-height:1.6; color:#3a3a3e;">
-                We've received your registration for the <strong>Swift Student Challenge 2027</strong>. Our mentor team is reviewing your app playground idea now.
+                We've received your registration for the <strong>Swift Student Challenge 2027</strong>. Our team is now reviewing your application.
               </p>
               <p style="margin:0; font-size:15px; line-height:1.6; color:#3a3a3e;">
                 You'll hear from us soon with workshop schedules and challenge guidance.
