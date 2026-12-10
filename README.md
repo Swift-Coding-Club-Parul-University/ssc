@@ -89,23 +89,21 @@ SMTP_FROM="Swift Coding Club Parul University" <your-email@gmail.com>
 
 ---
 
-## 🎟️ Invite-Only Registrations
+## 🎟️ Registrations (Invite Gate — Retired)
 
-Registrations re-opened in **exclusive invite-only mode**. Public access is closed; only students holding a personal invite link can apply.
+Registrations are **open to everyone** (Dec 2026). The invite-code gate was retired: the apply page unlocks the form immediately and `/api/register` accepts submissions without a code. Legacy personal links (`?code=XXXX-XXXX`) still work — a valid, unused code is claimed for the audit trail, but a missing/expired/used code never blocks a signup.
 
-**How it works**
+**How the (legacy) invite system works**
 
 1. Run `supabase/invites.sql` in the Supabase SQL editor — creates a separate `invites` table (the `registrations` table and its backup trigger are **not** modified).
 2. Mint codes: `node scripts/make-invites.js --count 25` (or `--file students.csv`, optional `--expires 2026-12-01`). A ready-to-send CSV lands in `invites-out/`.
-3. Send each student their personal link: `https://sscpu.vercel.app/apply.html?code=XXXX-XXXX`.
-4. The apply page shows an invite gate, verifies the code via `/api/invite/verify`, then unlocks the form.
-5. On submit, `/api/register` **atomically claims** the code (`UPDATE ... WHERE used_at IS NULL`) before inserting — single-use is enforced server-side, and the invite is bound to the created registration for the audit trail. Failed attempts release the claim automatically.
+3. Personal links look like `https://sscpu.vercel.app/apply.html?code=XXXX-XXXX` — they pre-fill the (now optional) code field.
+4. On submit, `/api/register` **atomically claims** the code (`UPDATE ... WHERE used_at IS NULL`) when one is provided — single-use is enforced server-side, and the invite is bound to the created registration for the audit trail. Failed attempts release the claim automatically.
 
 **Notes**
 
-* Codes are single-use, revocable anytime (delete the row), and optional expiry per batch.
+* Codes remain single-use, revocable anytime (delete the row), and optional expiry per batch — but are no longer required to register.
 * The `invites` table has RLS enabled with zero policies — only the service role can touch it.
-* Didn't get an invite? The gate directs students to the Apple Lab (C.V. Raman Building) for in-person invites.
 
 ---
 

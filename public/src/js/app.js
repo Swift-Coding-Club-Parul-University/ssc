@@ -716,7 +716,7 @@ function verifyInvite(rawCode,silent){
   });
 }
 
-function unlockForm(){
+function unlockForm(toastMsg){
   if(!inviteGate||!formSection)return;
   inviteGate.classList.add("hidden");
   formSection.classList.remove("hidden");
@@ -724,13 +724,16 @@ function unlockForm(){
   toggleVerificationFields();
   goToPage(savedPage&&savedPage>=1&&savedPage<=TOTAL_PAGES?savedPage:1);
   window.scrollTo({top:0,behavior:"smooth"});
-  showToast("Invite verified — welcome aboard!","success");
+  showToast(toastMsg||"Invite verified — welcome aboard!","success");
 }
 
 function initInviteGate(){
   if(!inviteGate)return;
 
-  /* Auto-read code from ?code= / ?invite= / ?t= link param */
+  /* AUTO-UNLOCK — site reopened for everyone (Dec 2026).
+     The invite gate no longer blocks anyone: the form is shown immediately.
+     Legacy ?code= / ?invite= / ?t= links still pre-fill the field and verify
+     silently so old exclusive links keep working (they just aren't required). */
   var urlCode="";
   try{
     var params=new URLSearchParams(window.location.search);
@@ -739,10 +742,12 @@ function initInviteGate(){
 
   if(urlCode&&inviteCodeInput){inviteCodeInput.value=urlCode}
 
-  /* Already-verified this session (or came via link) → verify silently, then unlock */
+  unlockForm("Registrations are open — welcome aboard!");
+
   var candidate=urlCode||getInviteCode();
   if(candidate){
-    verifyInvite(candidate,true).then(function(ok){if(ok)unlockForm()});
+    /* Silent verify: refresh the stored code if it's still valid. Never blocks. */
+    verifyInvite(candidate,true);
   }
 
   if(inviteVerifyBtn){

@@ -90,11 +90,12 @@
 
   <div class="deadline-strip">
     <span class="deadline-strip-dot"></span>
-    invite-only access &middot; limited seats
+    registrations open &middot; limited seats
   </div>
 
-  <!-- Invite Gate — exclusive access screen -->
-  <section id="inviteGate" class="invite-gate">
+  <!-- Invite Gate — hidden by default since Dec 2026 (registrations are open
+       to everyone); kept in the DOM so legacy ?code= links still pre-fill it. -->
+  <section id="inviteGate" class="invite-gate hidden">
     <div class="glass-card liquid-glass invite-gate-card">
       <div class="invite-gate-icon" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
