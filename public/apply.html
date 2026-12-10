@@ -21,19 +21,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Unbounded:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/styles.css?v=17">
-  
+
   <!-- Vercel Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  
+
   <!-- Vercel Speed Insights -->
   <script>
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
-  
+
   <!-- Cloudflare Turnstile -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -119,21 +119,27 @@
 
     <div class="progress-wrapper">
       <div class="progress-bar">
-        <div id="progressFill" class="progress-fill" style="width: 20%"></div>
+        <div id="progressFill" class="progress-fill" style="width: 25%"></div>
       </div>
       <div class="progress-info">
-        <span id="progressStep">Step 1 of 5</span>
-        <span id="progressPercent">20%</span>
+        <span id="progressStep">Step 1 of 4</span>
+        <span id="progressPercent">25%</span>
       </div>
     </div>
 
     <form id="registrationForm" novalidate>
 
-      <!-- Page 1: Idea Pitch & Motivation -->
+      <!-- Page 1: About You -->
       <div class="form-page active" data-page="1">
         <div class="glass-card liquid-glass">
-          <h2 class="step-title">Step 1: Idea Pitch &amp; Motivation</h2>
-          <p class="step-desc"><strong>Important:</strong> Selection and shortlisting for this cohort will be primarily based on your app playground concept and motivation. Show us your vision!</p>
+          <h2 class="step-title">Step 1: About You</h2>
+          <p class="step-desc">The basics — who you are and how to reach you.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="fullName">Full Name *</label>
+            <input class="field-input" type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+            <span class="field-error"></span>
+          </div>
 
           <div class="field-group">
             <label class="field-label" for="email">Primary Contact Email *</label>
@@ -143,132 +149,42 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="whyInterested">Why are you interested in this challenge? *</label>
-            <textarea class="field-textarea" id="whyInterested" name="whyInterested" rows="4" placeholder="Tell us what motivates you to participate..." required></textarea>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Do you have an app idea? *</label>
-            <span class="field-hint">It can be anything for the Swift Student Challenge—an iOS app, a game, an AI/ML concept, a utility, accessibility tool, etc.</span>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="hasIdea" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes, I have an app idea
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="hasIdea" value="A few ideas">
-                <span class="radio-mark"></span>
-                I have a few ideas
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="hasIdea" value="Not yet">
-                <span class="radio-mark"></span>
-                Not yet, looking for inspiration
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="ideaDescription">Describe your idea</label>
-            <span class="field-hint">Briefly explain what your app does or the problem it solves. Don't worry if it's a rough draft! (If you don't have an idea yet, type N/A)</span>
-            <textarea class="field-textarea" id="ideaDescription" name="ideaDescription" rows="4" placeholder="Describe your app idea, the problem it solves, and who it helps... (or type N/A)"></textarea>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">What excites you about this?</label>
-            <div class="checkbox-group">
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Learning Swift">
-                <span class="check-mark"></span>
-                Learning Swift
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Building an app">
-                <span class="check-mark"></span>
-                Building an app
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Apple ecosystem">
-                <span class="check-mark"></span>
-                Apple ecosystem
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Competition">
-                <span class="check-mark"></span>
-                Competition
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Networking">
-                <span class="check-mark"></span>
-                Networking
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="excitement" value="Portfolio">
-                <span class="check-mark"></span>
-                Portfolio
-              </label>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Build interest areas</label>
-            <div class="checkbox-group">
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Health">
-                <span class="check-mark"></span>
-                Health
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Education">
-                <span class="check-mark"></span>
-                Education
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Environment">
-                <span class="check-mark"></span>
-                Environment
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Accessibility">
-                <span class="check-mark"></span>
-                Accessibility
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Entertainment">
-                <span class="check-mark"></span>
-                Entertainment
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="buildInterest" value="Social Impact">
-                <span class="check-mark"></span>
-                Social Impact
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Page 2: Personal Information & Student Verification -->
-      <div class="form-page" data-page="2">
-        <div class="glass-card liquid-glass">
-          <h2 class="step-title">Step 2: Personal Information &amp; Verification</h2>
-          <p class="step-desc">Tell us about yourself, your academic background, and student status.</p>
-
-          <div class="field-group">
-            <label class="field-label" for="fullName">Full Name *</label>
-            <input class="field-input" type="text" id="fullName" name="fullName" placeholder="Your full name" required>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="contact">Contact / WhatsApp Number *</label>
+            <label class="field-label" for="contact">WhatsApp / Phone Number *</label>
             <span class="field-hint">Enter your 10-digit mobile number (e.g. 9876543210).</span>
             <input class="field-input" type="tel" id="contact" name="contact" placeholder="10-digit mobile number" required>
             <span class="field-error"></span>
           </div>
+
+          <div class="field-group">
+            <label class="field-label">Student Status *</label>
+            <div class="radio-group">
+              <label class="custom-radio">
+                <input type="radio" name="studentStatus" value="Fresher" required>
+                <span class="radio-mark"></span>
+                Fresher
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name="studentStatus" value="D2D">
+                <span class="radio-mark"></span>
+                D2D
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name="studentStatus" value="Other">
+                <span class="radio-mark"></span>
+                Other
+              </label>
+              <input class="field-input other-writein hidden" type="text" name="studentStatusOther" placeholder="Please specify your status">
+            </div>
+            <span class="field-error"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: Academics -->
+      <div class="form-page" data-page="2">
+        <div class="glass-card liquid-glass">
+          <h2 class="step-title">Step 2: Academics</h2>
+          <p class="step-desc">Your faculty, programme, and enrollment details.</p>
 
           <div class="field-group">
             <label class="field-label">Faculty *</label>
@@ -294,7 +210,7 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="programme">Programme *</label>
+            <label class="field-label" for="programme">Programme / Course *</label>
             <input class="field-input" type="text" id="programme" name="programme" placeholder="e.g. B.Tech CSE" required>
             <span class="field-error"></span>
           </div>
@@ -306,27 +222,42 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="division">Division</label>
+            <label class="field-label" for="division">Division / Batch</label>
             <input class="field-input" type="text" id="division" name="division" placeholder="e.g. 3AIML13">
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="github">GitHub Profile Link</label>
-            <input class="field-input" type="url" id="github" name="github" placeholder="https://github.com/username">
             <span class="field-error"></span>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="linkedin">LinkedIn Profile Link</label>
-            <input class="field-input" type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+            <label class="field-label" for="enrollmentNumber">Enrollment Number / Student ID *</label>
+            <input class="field-input" type="text" id="enrollmentNumber" name="enrollmentNumber" placeholder="Enter your enrollment number (e.g. 23030412345)" required>
             <span class="field-error"></span>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="portfolio">Portfolio Website Link</label>
-            <input class="field-input" type="url" id="portfolio" name="portfolio" placeholder="https://yoursite.com">
+            <label class="field-label">University Hostel *</label>
+            <span class="field-hint">Are you living in the university hostel?</span>
+            <div class="radio-group">
+              <label class="custom-radio">
+                <input type="radio" name="hostel" value="Yes" required>
+                <span class="radio-mark"></span>
+                Yes
+              </label>
+              <label class="custom-radio">
+                <input type="radio" name="hostel" value="No">
+                <span class="radio-mark"></span>
+                No
+              </label>
+            </div>
             <span class="field-error"></span>
           </div>
+        </div>
+      </div>
+
+      <!-- Page 3: Email Addresses -->
+      <div class="form-page" data-page="3">
+        <div class="glass-card liquid-glass">
+          <h2 class="step-title">Step 3: Email Addresses</h2>
+          <p class="step-desc">Do you have a university email? We'll ask for the right address based on your answer.</p>
 
           <div class="field-group">
             <label class="field-label">Do you have a university email? *</label>
@@ -345,66 +276,32 @@
             <span class="field-error"></span>
           </div>
 
-          <!-- Verification Box (Revealed upon Yes/No selection) -->
+          <!-- Email fields revealed upon Yes/No selection -->
           <div id="verificationBox" class="verification-box glass-card sub-card hidden" style="margin-top:24px;padding:22px;border:1px solid rgba(255,255,255,0.12);border-radius:12px;background:rgba(255,255,255,0.03);">
-            <h3 style="font-size:16px;font-weight:600;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--swift)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              Student Verification &amp; Enrollment Details
-            </h3>
-
-            <div class="field-group">
-              <label class="field-label" for="enrollmentNumber">Enrollment Number / Student ID *</label>
-              <input class="field-input" type="text" id="enrollmentNumber" name="enrollmentNumber" placeholder="Enter your enrollment number (e.g. 23030412345)" required>
-              <span class="field-error"></span>
-            </div>
-
-            <div class="field-group" id="uniEmailGroup">
+            <div class="field-group hidden" id="uniEmailGroup">
               <label class="field-label" for="uniEmail">University Email *</label>
               <span class="field-hint">Enter your official university email (e.g. enrollment@paruluniversity.ac.in).</span>
               <input class="field-input" type="email" id="uniEmail" name="uniEmail" placeholder="enrollment@paruluniversity.ac.in">
               <span class="field-error"></span>
             </div>
 
-            <div class="field-group" id="personalEmailGroup">
+            <div class="field-group hidden" id="personalEmailGroup">
               <label class="field-label" for="personalEmail">Personal Email *</label>
-              <input class="field-input" type="email" id="personalEmail" name="personalEmail" placeholder="your.email@gmail.com" required>
-              <span class="field-error"></span>
-            </div>
-
-            <div class="field-group" id="studentStatusGroup">
-              <label class="field-label">Student Status *</label>
-              <div class="radio-group">
-                <label class="custom-radio">
-                  <input type="radio" name="studentStatus" value="Fresher" required>
-                  <span class="radio-mark"></span>
-                  Fresher
-                </label>
-                <label class="custom-radio">
-                  <input type="radio" name="studentStatus" value="D2D">
-                  <span class="radio-mark"></span>
-                  D2D
-                </label>
-                <label class="custom-radio">
-                  <input type="radio" name="studentStatus" value="Other">
-                  <span class="radio-mark"></span>
-                  Other
-                </label>
-                <input class="field-input other-writein hidden" type="text" name="studentStatusOther" placeholder="Please specify your status">
-              </div>
+              <input class="field-input" type="email" id="personalEmail" name="personalEmail" placeholder="your.email@gmail.com">
               <span class="field-error"></span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Page 3: Hardware & Device Access -->
-      <div class="form-page" data-page="3">
+      <!-- Page 4: Device & Final Details -->
+      <div class="form-page" data-page="4">
         <div class="glass-card liquid-glass">
-          <h2 class="step-title">Step 3: Hardware &amp; Device Access</h2>
-          <p class="step-desc">Help us understand your hardware access and weekly preparation availability.</p>
+          <h2 class="step-title">Step 4: Device &amp; Final Details</h2>
+          <p class="step-desc">Tell us about your hardware access, add any final comments, and you're done.</p>
 
           <div class="field-group">
-            <label class="field-label">Mac Access *</label>
+            <label class="field-label">Mac / iPad Access *</label>
             <div class="radio-group">
               <label class="custom-radio">
                 <input type="radio" name="macAccess" value="Mac" required>
@@ -431,365 +328,22 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">How often do you use the device? *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="deviceFrequency" value="Daily" required>
-                <span class="radio-mark"></span>
-                Daily
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="deviceFrequency" value="A few times a week">
-                <span class="radio-mark"></span>
-                A few times a week
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="deviceFrequency" value="Once a week">
-                <span class="radio-mark"></span>
-                Once a week
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="deviceFrequency" value="Rarely">
-                <span class="radio-mark"></span>
-                Rarely
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="deviceFrequency" value="None">
-                <span class="radio-mark"></span>
-                None
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Need access to Mac Lab? *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="needMacLab" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="needMacLab" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="needMacLab" value="Maybe">
-                <span class="radio-mark"></span>
-                Maybe
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Prep hours per week *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="prepHours" value="1-3" required>
-                <span class="radio-mark"></span>
-                1-3 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="prepHours" value="4-7">
-                <span class="radio-mark"></span>
-                4-7 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="prepHours" value="8-14">
-                <span class="radio-mark"></span>
-                8-14 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="prepHours" value="15+">
-                <span class="radio-mark"></span>
-                15+ hrs
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Page 4: Experience & Ecosystem Background -->
-      <div class="form-page" data-page="4">
-        <div class="glass-card liquid-glass">
-          <h2 class="step-title">Step 4: Experience &amp; Ecosystem Background</h2>
-          <p class="step-desc">Tell us about your development experience, Apple platform familiarity, and interests.</p>
-
-          <div class="field-group">
-            <label class="field-label">App Development Experience *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="appExperience" value="None" required>
-                <span class="radio-mark"></span>
-                None
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appExperience" value="Beginner">
-                <span class="radio-mark"></span>
-                Beginner
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appExperience" value="Intermediate">
-                <span class="radio-mark"></span>
-                Intermediate
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appExperience" value="Advanced">
-                <span class="radio-mark"></span>
-                Advanced
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Apple Platform Experience *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="appleExperience" value="None" required>
-                <span class="radio-mark"></span>
-                None
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appleExperience" value="Swift basics">
-                <span class="radio-mark"></span>
-                Swift basics
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appleExperience" value="Built apps">
-                <span class="radio-mark"></span>
-                Built apps
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="appleExperience" value="Published apps">
-                <span class="radio-mark"></span>
-                Published apps
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Interests</label>
-            <div class="checkbox-group">
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="iOS">
-                <span class="check-mark"></span>
-                iOS
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="macOS">
-                <span class="check-mark"></span>
-                macOS
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="AR">
-                <span class="check-mark"></span>
-                AR
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="ML">
-                <span class="check-mark"></span>
-                Machine Learning
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="Games">
-                <span class="check-mark"></span>
-                Games
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="interests" value="SwiftUI">
-                <span class="check-mark"></span>
-                SwiftUI
-              </label>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Participated in previous competitions? *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="prevCompetitions" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="prevCompetitions" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="competitionDetails">Competition Details</label>
-            <textarea class="field-textarea" id="competitionDetails" name="competitionDetails" rows="3" placeholder="Tell us about any previous competitions you've participated in..."></textarea>
-          </div>
-        </div>
-      </div>
-
-      <!-- Page 5: Commitment, Consent & Submission -->
-      <div class="form-page" data-page="5">
-        <div class="glass-card liquid-glass">
-          <h2 class="step-title">Step 5: Commitment, Consent &amp; Submission</h2>
-          <p class="step-desc">Please review your program commitment and confirm your application details before submitting.</p>
-
-          <div class="field-group">
-            <label class="field-label">Commitment Level *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="commitmentLevel" value="Casual" required>
-                <span class="radio-mark"></span>
-                Casual
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="commitmentLevel" value="Moderate">
-                <span class="radio-mark"></span>
-                Moderate
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="commitmentLevel" value="High">
-                <span class="radio-mark"></span>
-                High
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Program hours per week *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="programHours" value="2-5" required>
-                <span class="radio-mark"></span>
-                2-5 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="programHours" value="5-10">
-                <span class="radio-mark"></span>
-                5-10 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="programHours" value="10-15">
-                <span class="radio-mark"></span>
-                10-15 hrs
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="programHours" value="15+">
-                <span class="radio-mark"></span>
-                15+ hrs
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Preferred Work Schedule</label>
-            <div class="checkbox-group">
-              <label class="custom-checkbox">
-                <input type="checkbox" name="workSchedule" value="Weekday mornings">
-                <span class="check-mark"></span>
-                Weekday mornings
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="workSchedule" value="Weekday evenings">
-                <span class="check-mark"></span>
-                Weekday evenings
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="workSchedule" value="Weekends">
-                <span class="check-mark"></span>
-                Weekends
-              </label>
-              <label class="custom-checkbox">
-                <input type="checkbox" name="workSchedule" value="Flexible">
-                <span class="check-mark"></span>
-                Flexible
-              </label>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">Can you attend regular sessions? *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="attendSessions" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="attendSessions" value="Maybe">
-                <span class="radio-mark"></span>
-                Maybe
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="attendSessions" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">I confirm all information provided is accurate *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="confirmAccuracy" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes, I confirm
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="confirmAccuracy" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">I understand there is no guarantee of selection *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="noGuarantee" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes, I understand
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="noGuarantee" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label">I agree to be contacted regarding this application *</label>
-            <div class="radio-group">
-              <label class="custom-radio">
-                <input type="radio" name="agreeContact" value="Yes" required>
-                <span class="radio-mark"></span>
-                Yes
-              </label>
-              <label class="custom-radio">
-                <input type="radio" name="agreeContact" value="No">
-                <span class="radio-mark"></span>
-                No
-              </label>
-            </div>
-            <span class="field-error"></span>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="anythingElse">Anything else you'd like us to know?</label>
+            <label class="field-label" for="anythingElse">Additional Comments</label>
+            <span class="field-hint">Anything else you'd like us to know — questions, comments, or extra context (optional).</span>
             <textarea class="field-textarea" id="anythingElse" name="anythingElse" rows="4" placeholder="Any additional information, questions, or comments..."></textarea>
+            <span class="field-error"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Confirmation *</label>
+            <div class="checkbox-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="consent" value="Yes" required>
+                <span class="check-mark"></span>
+                I confirm the information provided is accurate and agree to be contacted about this application.
+              </label>
+            </div>
+            <span class="field-error"></span>
           </div>
         </div>
       </div>
@@ -905,6 +459,6 @@
   <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="src/js/config.js"></script>
-  <script defer src="src/js/app.js?v=21"></script>
+  <script defer src="src/js/app.js?v=22"></script>
 </body>
 </html>

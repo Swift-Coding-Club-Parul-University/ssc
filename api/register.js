@@ -165,6 +165,7 @@ module.exports = async function handler(req, res) {
     agree_contact: false,
     email_sent: false,
     division_batch: "",
+    hostel: "No",
     github_profile: "",
     linkedin_profile: "",
     portfolio_website: "",
@@ -184,11 +185,25 @@ module.exports = async function handler(req, res) {
 
   let insertedId = null;
   try {
-    const { data, error } = await supabase
+    let insertResult = await supabase
       .from("registrations")
       .insert([rowPayload])
       .select("id");
 
+    // Safety net: if the `hostel` column migration (supabase/hostel.sql) has
+    // not been run yet, PostgREST rejects the unknown column — retry once
+    // without it so registrations never break while the migration is pending.
+    if (insertResult.error && rowPayload.hostel !== undefined &&
+        (insertResult.error.code === "PGRST204" || /hostel/i.test(insertResult.error.message || ""))) {
+      console.warn("hostel column missing — run supabase/hostel.sql. Retrying insert without it.");
+      delete rowPayload.hostel;
+      insertResult = await supabase
+        .from("registrations")
+        .insert([rowPayload])
+        .select("id");
+    }
+
+    const { data, error } = insertResult;
     if (error) {
       if (error.code === "23505") { // Unique constraint violation
         // Release the claimed invite — this attempt consumed nothing.
@@ -241,6 +256,7 @@ module.exports = async function handler(req, res) {
     programme: rowPayload.programme_course || "",
     semester: rowPayload.current_semester_year || "",
     division: rowPayload.division_batch || "",
+    hostel: rowPayload.hostel || "",
     enrollmentNumber: rowPayload.enrollment_number || rowPayload.uni_enrollment_id || "",
     hasUniEmail: rowPayload.has_uni_email ? "Yes" : "No",
     uniEmail: rowPayload.uni_email || "",

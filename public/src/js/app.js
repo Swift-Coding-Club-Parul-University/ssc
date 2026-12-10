@@ -18,39 +18,14 @@ var FIELD_MAP={
   programme:"programme_course",
   semester:"current_semester_year",
   division:"division_batch",
-  github:"github_profile",
-  linkedin:"linkedin_profile",
-  github_profile:"github_profile",
-  linkedin_profile:"linkedin_profile",
-  portfolio:"portfolio_website",
+  enrollmentNumber:"enrollment_number",
+  hostel:"hostel",
   hasUniEmail:"has_uni_email",
   uniEmail:"uni_email",
-  enrollmentId:"uni_enrollment_id",
   personalEmail:"personal_email",
   studentStatus:"student_status",
-  enrollmentNumber:"enrollment_number",
   macAccess:"mac_access",
-  deviceFrequency:"device_frequency",
-  needMacLab:"needs_mac_lab",
-  prepHours:"hours_per_week_prep",
-  appExperience:"app_experience",
-  appleExperience:"apple_experience",
-  independence:"independence_confidence",
-  interests:"interests_improving",
-  prevCompetitions:"previous_competitions",
-  competitionDetails:"competition_details",
-  commitmentLevel:"commitment_level",
-  programHours:"hours_per_week_program",
-  workSchedule:"work_schedule",
-  attendSessions:"willing_to_attend",
-  whyInterested:"why_interested",
-  hasIdea:"has_idea",
-  ideaDescription:"idea_description",
-  excitement:"excitement_level",
-  buildInterest:"build_interest",
-  confirmAccuracy:"confirm_accurate",
-  noGuarantee:"understand_no_guarantee",
-  agreeContact:"agree_contact",
+  consent:"agree_contact",
   anythingElse:"anything_else"
 };
 var BOOL_COLS=["has_uni_email","previous_competitions","confirm_accurate","understand_no_guarantee","agree_contact"];
@@ -79,6 +54,13 @@ function buildRegistrationRow(){
     else if(BOOL_COLS.indexOf(col)>=0)val=(val==="Yes");
     row[col]=val;
   });
+  // Single consent checkbox feeds all three consent columns
+  if (raw.consent) {
+    var consented = raw.consent === "Yes";
+    row.confirm_accurate = consented;
+    row.understand_no_guarantee = consented;
+    row.agree_contact = consented;
+  }
   if (row.enrollment_number && !row.uni_enrollment_id) {
     row.uni_enrollment_id = row.enrollment_number;
   }
@@ -96,7 +78,7 @@ function buildRegistrationRow(){
   return row;
 }
 
-var TOTAL_PAGES=5,currentPage=1,lenis=null;
+var TOTAL_PAGES=4,currentPage=1,lenis=null;
 var heroSection=document.getElementById("heroSection");
 var formSection=document.getElementById("formSection");
 var showcaseSection=document.getElementById("showcaseSection");
@@ -111,11 +93,10 @@ var form=document.getElementById("registrationForm");
 var pages=document.querySelectorAll(".form-page");
 
 var pageValidation={
-  1:["email","whyInterested","hasIdea"],
-  2:["fullName","contact","faculty","programme","semester","hasUniEmail","uniEmail","personalEmail","studentStatus","enrollmentNumber"],
-  3:["macAccess","deviceFrequency","needMacLab","prepHours"],
-  4:["appExperience","appleExperience","prevCompetitions"],
-  5:["commitmentLevel","programHours","attendSessions","confirmAccuracy","noGuarantee","agreeContact"]
+  1:["fullName","email","contact","studentStatus"],
+  2:["faculty","programme","semester","enrollmentNumber","hostel"],
+  3:["hasUniEmail","uniEmail","personalEmail"],
+  4:["macAccess","consent"]
 };
 
 /* ============================================
@@ -442,7 +423,10 @@ function validateField(name, silent){
   }
 
   if(input&&input.type!=="radio"){
-    if(input.required&&!input.value.trim()){isValid=false;errorMsg="This field is required"}
+    if(input.type==="checkbox"){
+      if(input.required&&!input.checked){isValid=false;errorMsg="Please check this box to continue"}
+    }
+    else if(input.required&&!input.value.trim()){isValid=false;errorMsg="This field is required"}
     else if(name==="uniEmail"&&input.value&&!/^[a-zA-Z0-9._%+-]+@paruluniversity\.ac\.in$/i.test(input.value.trim())){
       isValid=false;
       errorMsg="Please enter a valid university email ending with @paruluniversity.ac.in";
@@ -495,31 +479,25 @@ function validatePage(num){
   return allValid;
 }
 
-// Handle conditional verification fields based on uni email availability
+// Handle conditional email fields based on uni email availability
 function toggleVerificationFields() {
   var selected = document.querySelector('input[name="hasUniEmail"]:checked');
   var verificationBox = document.getElementById("verificationBox");
   var uniEmailGroup = document.getElementById("uniEmailGroup");
   var personalEmailGroup = document.getElementById("personalEmailGroup");
-  var studentStatusGroup = document.getElementById("studentStatusGroup");
   var personalEmailInput = document.getElementById("personalEmail");
   var uniEmailInput = document.getElementById("uniEmail");
-  var enrollmentNumberInput = document.getElementById("enrollmentNumber");
   var emailInput = document.getElementById("email");
-  var firstStatusRadio = document.querySelector('input[name="studentStatus"]');
 
-  if (!selected) {
-    if (verificationBox) verificationBox.classList.add("hidden");
-    if (uniEmailInput) uniEmailInput.removeAttribute("required");
-    if (personalEmailInput) personalEmailInput.removeAttribute("required");
-    if (enrollmentNumberInput) enrollmentNumberInput.removeAttribute("required");
-    if (firstStatusRadio) firstStatusRadio.removeAttribute("required");
-    return;
-  }
+  // Default: hide everything the answer hasn't revealed yet
+  if (verificationBox) verificationBox.classList.add("hidden");
+  if (uniEmailGroup) uniEmailGroup.classList.add("hidden");
+  if (personalEmailGroup) personalEmailGroup.classList.add("hidden");
+  if (uniEmailInput) uniEmailInput.removeAttribute("required");
+  if (personalEmailInput) personalEmailInput.removeAttribute("required");
+  if (!selected) return;
 
   if (verificationBox) verificationBox.classList.remove("hidden");
-  if (enrollmentNumberInput) enrollmentNumberInput.setAttribute("required", "required");
-
   var isParulEmail = emailInput && /^[a-zA-Z0-9._%+-]+@paruluniversity\.ac\.in$/i.test(emailInput.value.trim());
 
   if (selected.value === "Yes") {
@@ -531,15 +509,8 @@ function toggleVerificationFields() {
         validateField("uniEmail", true);
       }
     }
-    if (personalEmailGroup) personalEmailGroup.classList.add("hidden");
-    if (studentStatusGroup) studentStatusGroup.classList.add("hidden");
-    if (personalEmailInput) personalEmailInput.removeAttribute("required");
-    if (firstStatusRadio) firstStatusRadio.removeAttribute("required");
   } else {
-    if (uniEmailGroup) uniEmailGroup.classList.add("hidden");
-    if (uniEmailInput) uniEmailInput.removeAttribute("required");
     if (personalEmailGroup) personalEmailGroup.classList.remove("hidden");
-    if (studentStatusGroup) studentStatusGroup.classList.remove("hidden");
     if (personalEmailInput) {
       personalEmailInput.setAttribute("required", "required");
       if (!personalEmailInput.value && emailInput) {
@@ -547,7 +518,6 @@ function toggleVerificationFields() {
         validateField("personalEmail", true);
       }
     }
-    if (firstStatusRadio) firstStatusRadio.setAttribute("required", "required");
   }
 }
 
@@ -584,7 +554,7 @@ function goToPage(num){
     submitBtn.classList.add("hidden");
     if(twrap)twrap.classList.add("hidden");
   }
-  if(num===2){
+  if(num===3){
     toggleVerificationFields();
   }
   window.scrollTo({top:0,behavior:"smooth"});
