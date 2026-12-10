@@ -5,10 +5,15 @@ const crypto = require("crypto");
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-// Rate limiting in-memory map (per-instance)
+// Rate limiting in-memory map (per-instance).
+// 30/10min per IP: high enough that a campus NAT or hostel hotspot full of
+// real applicants never gets 429'd during a registration burst, while still
+// capping any single IP hammering one instance. The real bot gate is
+// Turnstile; unique-email + the daily email cap bound whatever a bypass
+// could do.
 const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_REQUESTS = 5;
+const MAX_REQUESTS = 30;
 
 // Cloudflare Turnstile Secret Key (Fallback to dummy testing key if not set)
 const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || "1x0000000000000000000000000000000AA";
